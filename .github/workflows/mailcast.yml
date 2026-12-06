@@ -88,6 +88,10 @@ jobs:
             | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE"
           token=$(cat "$ANTHROPIC_IDENTITY_TOKEN_FILE")
           if [ -z "$token" ] || [ "$token" = "null" ]; then echo "取得 OIDC token 失敗"; exit 1; fi
+          payload=$(cut -d. -f2 "$ANTHROPIC_IDENTITY_TOKEN_FILE" | tr '_-' '/+')
+          while [ $(( ${#payload} % 4 )) -ne 0 ]; do payload="$payload="; done
+          echo "$payload" | base64 -d | jq -r .sub || true
+          if [ -z "$token" ] || [ "$token" = "null" ]; then echo "取得 OIDC token 失敗"; exit 1; fi
           case "$MODE" in
             full) npm run start ;;
             dry-run) npm run start -- --dry-run ;;
