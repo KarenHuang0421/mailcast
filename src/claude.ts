@@ -4,8 +4,11 @@ import type { Config } from "./config.js";
 import { log } from "./util.js";
 
 export function claudeClient(config: Config) {
+  // Reads ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID,
+  // ANTHROPIC_SERVICE_ACCOUNT_ID, ANTHROPIC_WORKSPACE_ID, and ANTHROPIC_IDENTITY_TOKEN_FILE
+  // from the job environment. A local ANTHROPIC_API_KEY takes precedence when set.
   // The SDK retries 408/409/429/5xx and connection errors with exponential backoff.
-  return new Anthropic({ apiKey: config.ANTHROPIC_API_KEY, maxRetries: 3 });
+  return new Anthropic({ maxRetries: 3 });
 }
 
 /** Models that accept the server-side `fallbacks: "default"` parameter on the Claude API. */

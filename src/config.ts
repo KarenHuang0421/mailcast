@@ -13,7 +13,6 @@ const EnvSchema = z.object({
   GOOGLE_REFRESH_TOKEN: z.string().min(1),
   GOOGLE_TTS_CREDENTIALS: z.string().optional(),
 
-  ANTHROPIC_API_KEY: z.string().min(1),
   CLAUDE_MODEL: z.string().min(1).default("claude-sonnet-5-5"),
   CLAUDE_CLASSIFY_MODEL: z.string().min(1).default("claude-haiku-5-5"),
 

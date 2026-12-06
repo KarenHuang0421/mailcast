@@ -161,7 +161,12 @@ repo 中放一份我可以自行編輯的 `interests.md`，作為判斷「我可
 | `GOOGLE_CLIENT_SECRET` | OAuth 用戶端密鑰 | 必填 |
 | `GOOGLE_REFRESH_TOKEN` | `npm run auth` 取得 | 必填 |
 | `GOOGLE_TTS_CREDENTIALS` | TTS 用的服務帳戶金鑰（JSON 內容），或改用 OAuth，由實作決定並說明 | 依實作 |
-| `ANTHROPIC_API_KEY` | Claude API 金鑰 | 必填 |
+| `ANTHROPIC_API_KEY` | 本機執行用的 Claude API 金鑰（CI 改用 WIF） | 本機必填 |
+| `ANTHROPIC_FEDERATION_RULE_ID` | WIF federation rule ID | CI 必填 |
+| `ANTHROPIC_ORGANIZATION_ID` | Anthropic 組織 ID | CI 必填 |
+| `ANTHROPIC_SERVICE_ACCOUNT_ID` | WIF service account ID | 依 rule 設定 |
+| `ANTHROPIC_WORKSPACE_ID` | 限定使用的 workspace | 選填 |
+| `ANTHROPIC_IDENTITY_TOKEN_FILE` | GitHub OIDC token 檔案路徑，由 workflow 自動產生 | CI 自動 |
 | `CLAUDE_MODEL` | 拆解、評分、寫稿使用的模型 | `claude-sonnet-5-5` |
 | `CLAUDE_CLASSIFY_MODEL` | F1-2 分類使用的模型 | `claude-haiku-5-5` |
 | `GMAIL_QUERY` | Gmail 搜尋條件 | `is:unread newer_than:1d` |
